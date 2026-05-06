@@ -91,7 +91,12 @@ _deb_install_package() {
     local filename url tmp_deb
     filename="$(_deb_find_package_filename "$idx" "$pkg")"
     url="$_DEB_MIRROR/$filename"
-    tmp_deb="$(mktemp --suffix=.deb)"
+    # different mktemp on macos
+    if [ "$(uname -s)" = "Darwin" ]; then
+        tmp_deb="$(mktemp -t XXXXXXXX.deb)"
+    else
+        tmp_deb="$(mktemp --suffix=.deb)"
+    fi
     log_step "Downloading $pkg"
     download "$url" "$tmp_deb"
     extract_deb "$tmp_deb" "$sysroot_dir"

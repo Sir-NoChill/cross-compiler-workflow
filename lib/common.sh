@@ -71,7 +71,9 @@ extract_deb() {
 clang_major_version() {
     "$1" --version 2>/dev/null \
         | awk '/clang version/ { split($3, v, "."); print v[1]+0; exit } \
-               /Apple clang version/ { split($4, v, "."); print v[1]+0; exit }'
+               /Apple clang version/ { split($4, v, "."); print v[1]+0; exit } \
+               /Homebrew clang version/ { split($4, v, "."); print v[1]+0; exit
+             }'
 }
 
 # version_ge <version> <minimum>  -- true if version >= minimum (major only)

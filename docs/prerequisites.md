@@ -100,7 +100,7 @@ sudo dnf install -y gcc make bison flex texinfo gawk libmpc-devel gmp-devel mpfr
 ```sh
 # Core (macOS ships clang but it's Apple clang -- install LLVM from Homebrew
 # for full cross-target support)
-brew install llvm python3 curl
+brew install llvm python3 curl lld
 
 # Add to PATH (replace 19 with whatever version brew installed)
 export PATH="$(brew --prefix llvm)/bin:$PATH"

@@ -1,6 +1,4 @@
 #!/bin/sh
-# lib/llvm.sh -- LLVM/clang detection and installation
-#
 # After detect_llvm succeeds, these variables are set:
 #   XCROSS_CLANG       path to clang binary
 #   XCROSS_CLANGXX     path to clang++ binary
@@ -147,7 +145,8 @@ detect_llvm() {
 
 # _check_lld -- warn if lld is missing (non-fatal; linker falls back to system ld)
 _check_lld() {
-    if [ -z "${XCROSS_LLD:-}" ]; then
+    if ! command -v "lld" >/dev/null 2>&1; then
+        export XCROSS_LLD="$(which lld)"
         log_warn "ld.lld not found; wrappers will use system linker (may fail for cross targets)"
     fi
 }

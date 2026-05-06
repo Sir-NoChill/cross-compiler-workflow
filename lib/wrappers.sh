@@ -145,6 +145,11 @@ generate_wrappers() {
     local cflags
     cflags="$(_build_compiler_flags)"
 
+    local linker_path
+    if [ -n "${XCROSS_LLD:-}" ]; then
+        linker_path="$XCROSS_LLD"
+    fi
+
     _emit_wrapper "$bin_dir/clang-$target_slug"   "$XCROSS_CLANG"   "$cflags"
     log_step "wrote clang-$target_slug"
 
