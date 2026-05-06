@@ -1,0 +1,47 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  integration:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install prerequisites (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang lld llvm binutils python3 curl wget tar gzip \
+            qemu-user-static
+
+      - name: Install prerequisites (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew update
+          brew install llvm lld python3 curl wget gnu-tar binutils qemu
+          echo "$(brew --prefix llvm)/bin"     >> "$GITHUB_PATH"
+          echo "$(brew --prefix binutils)/bin" >> "$GITHUB_PATH"
+
+      - name: Show toolchain versions
+        run: |
+          clang --version
+          ld.lld --version || true
+          llvm-ar --version
+          python3 --version
+
+      - name: Run integration tests
+        run: sh tests/run_tests.sh
